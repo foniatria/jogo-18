@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STATUS DO JOGO #18</title>
+    <style>
+        /* Reset básico e estilos gerais */
+        body {
+            background-color: #121212; /* Fundo preto quase total */
+            color: #e0e0e0; /* Texto cinza claro */
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Container principal centralizado */
+        .container {
+            background-color: #1e1e1e;
+            max-width: 900px;
+            width: 100%;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            border-radius: 8px;
+        }
+
+        /* Tipografia dos Títulos */
+        h1.main-title {
+            text-align: center;
+            text-transform: uppercase;
+            color: #ff4444; /* Vermelho sangue para o título */
+            font-size: 3rem;
+            margin-bottom: 0;
+            letter-spacing: 2px;
+        }
+
+        h2.subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 1.5rem;
+            margin-top: 10px;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 20px;
+        }
+
+        /* Estilos da Lista de Participantes */
+        .participant-list {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .participant-row {
+            background-color: #252525;
+            margin-bottom: 8px;
+            padding: 12px 15px;
+            border-left: 4px solid #444; /* Borda lateral padrão */
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        /* Elementos dentro da linha */
+        .p-id {
+            font-family: monospace;
+            font-weight: bold;
+            color: #aaa;
+            margin-right: 15px;
+            min-width: 45px;
+        }
+
+        .p-name {
+            font-weight: 600;
+            margin-right: 10px;
+            flex-grow: 1; /* O nome ocupa o espaço disponível */
+        }
+
+        .p-status {
+            font-weight: bold;
+            margin: 0 10px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .status-morto {
+            background-color: #3a1111;
+            color: #ff5555;
+        }
+
+        .status-vivo {
+            background-color: #113a11;
+            color: #55ff55;
+        }
+
+        .p-cause {
+            color: #999;
+            font-style: italic;
+            flex-basis: 100%; /* Força a causa a ir para a linha de baixo em telas pequenas */
+            margin-top: 5px;
+            padding-left: 60px; /* Alinhamento visual */
+        }
+
+        /* Responsividade para telas maiores: causa na mesma linha */
+        @media (min-width: 768px) {
+            .p-cause {
+                flex-basis: auto;
+                margin-top: 0;
+                padding-left: 0;
+                margin-left: auto; /* Empurra a causa para a direita */
+                text-align: right;
+                max-width: 50%;
+            }
+        }
+
+        /* --- ESTILO DO DESTAQUE ESPECIAL (HUGO P-18) --- */
+        .destaque-especial {
+            background-color: #3d1a1a; /* Fundo avermelhado */
+            border-left: 8px solid #ff0000; /* Borda vermelha grossa */
+            font-size: 1.3rem; /* Fonte Maior */
+            padding: 20px 15px; /* Mais espaçamento */
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.2);
+            position: relative;
+            z-index: 1;
+            transform: scale(1.02); /* Leve aumento de escala para "saltar" da tela */
+        }
+
+        .destaque-especial .p-id { color: #ff0000; }
+        .destaque-especial .p-name { color: #fff; }
+        .destaque-especial .p-cause { color: #ffcccc; }
+
+        /* Estilo do Vencedor */
+        .vencedor-row {
+            border-left-color: #00ff00;
+            background-color: #1a2e1a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 class="main-title">STATUS DO JOGO #18</h1>
+    <h2 class="subtitle">Finalizado.</h2>
+
+    <ul class="participant-list">
+        <li class="participant-row">
+            <span class="p-id">P-01</span><span class="p-name">Anya Petrova</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Armadilha de urso na Zona 4.</span>
+        </li>
+        <li class="participant-row">
+            <span class="p-id">P-02</span><span class="p-name">Kenji Tanaka</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Envenenamento por frutos silvestres.</span>
+        </li>
+        <li class="participant-row">
+            <span class="p-id">P-03</span><span class="p-name">Marcus Thorne</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Confronto direto com P-15.</span>
+        </li>
+        <li class="participant-row">
+            <span class="p-id">P-04</span><span class="p-name">Elena Vasquez</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Afogamento durante a tempestade.</span>
+        </li>
+        <li class="participant-row">
+            <span class="p-id">P-05</span><span class="p-name">David Chen</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Falha no equipamento de escalada.</span>
+        </li>
+        <li class="participant-row">
+            <span class="p-id">P-06</span><span class="p-name">Fatima Al-Fayed</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Desidratação severa.</span>
+        </li>
+        <li class="participant-row">
+            <span class="p-id">P-07</span><span class="p-name">Sergei Volkov</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Ataque de animal selvagem (Lobo).</span>
+        </li>
+        <li class="participant-row">
+            <span class="p-id">P-08</span><span class="p-name">Juliette Dubois</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Eliminada pelo P-30.</span>
+        </li>
+        <li class="participant-row">
+            <span class="p-id">P-09</span><span class="p-name">Lars Nygård</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Hipotermia na madrugada do Dia 3.</span>
+        </li>
+        <li class="participant-row">
+            <span class="p-id">P-10</span><span class="p-name">Maria Silva</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Detonação acidental de mina terrestre.</span>
+        </li>
+        <li class="participant-row">
+            <span class="p-id">P-11</span><span class="p-name">Kwame Osei</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Queda de grande altura.</span>
+        </li>
+        <li class="participant-row">
+            <span class="p-id">P-12</span><span class="p-name">Sunita Sharma</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Infecção não tratada (corte profundo).</span>
+        </li>
+        <li class="participant-row">
+            <span class="p-id">P-13</span><span class="p-name">Bill Hawkins</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Emboscada no setor industrial.</span>
+        </li>
+        <li class="participant-row">
+            <span class="p-id">P-14</span><span class="p-name">Chloe Moreau</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Eliminada pelo P-30.</span>
+        </li>
+        <li class="participant-row">
+            <span class="p-id">P-15</span><span class="p-name">Ivan Sokolov</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Ferimentos múltiplos após luta com P-03.</span>
+        </li>
+        <li class="participant-row">
+            <span class="p-id">P-16</span><span class="p-name">Diego Ramirez</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Violação de área restrita (Colar detonado).</span>
+        </li>
+        <li class="participant-row">
+            <span class="p-id">P-17</span><span class="p-name">Sarah Jenkins</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Fome extrema (Inanição).</span>
+        </li>
+
+        <li class="participant-row destaque-especial">
+            <span class="p-id">P-18</span><span class="p-name">Hugo O'Flaherty</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Execução pública por tentativa de rebelião.</span>
+        </li>
+        <li class="participant-row">
+            <span class="p-id">P-19</span><span class="p-name">Tariq Aziz</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Fogo cruzado entre facções.</span>
+        </li>
+        <li class="participant-row">
+            <span class="p-id">P-20</span><span class="p-name">Fiona Gallagher</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Desmoronamento de caverna.</span>
+        </li>
+        <li class="participant-row">
+            <span class="p-id">P-21</span><span class="p-name">Lee Min-ho</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Eliminado pelo P-30.</span>
+        </li>
+        <li class="participant-row">
+            <span class="p-id">P-22</span><span class="p-name">Isabella Rossi</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Falha cardíaca por estresse extremo.</span>
+        </li>
+        <li class="participant-row">
+            <span class="p-id">P-23</span><span class="p-name">Dimitri Kuznetsov</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Traição por aliado (P-24).</span>
+        </li>
+        <li class="participant-row">
+            <span class="p-id">P-24</span><span class="p-name">Olga Berezina</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Eliminada pelo P-30 logo após trair P-23.</span>
+        </li>
+        <li class="participant-row">
+            <span class="p-id">P-25</span><span class="p-name">Jack Thompson</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Ingestão de água contaminada.</span>
+        </li>
+        <li class="participant-row">
+            <span class="p-id">P-26</span><span class="p-name">Yara Sayed</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Soterramento em areia movediça.</span>
+        </li>
+        <li class="participant-row">
+            <span class="p-id">P-27</span><span class="p-name">Klaus Müller</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Recusa em participar (Execução sumária).</span>
+        </li>
+        <li class="participant-row">
+            <span class="p-id">P-28</span><span class="p-name">Pedro Alvares</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Eliminado pelo P-30 no penúltimo dia.</span>
+        </li>
+        <li class="participant-row">
+            <span class="p-id">P-29</span><span class="p-name">Xiu Ying</span><span class="p-status status-morto">[Morto]</span><span class="p-cause">Exaustão durante a perseguição final.</span>
+        </li>
+
+        <li class="participant-row vencedor-row">
+            <span class="p-id">P-30</span><span class="p-name" style="font-size: 1.2em;">Elias "O Fantasma" Vance</span><span class="p-status status-vivo">[Vivo]</span><span class="p-cause" style="color: #55ff55; font-weight: bold;">Vencedor do Jogo #18</span>
+        </li>
+    </ul>
+</div>
+
+</body>
+</html>
